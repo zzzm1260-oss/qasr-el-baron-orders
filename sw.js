@@ -1,6 +1,6 @@
 /* Service worker: طلبات قصر البارون
    Keeps the app shell and the Cairo font available offline. Bump VERSION to ship a new cache. */
-var VERSION = "v2";
+var VERSION = "v3";
 var CACHE = "qasr-el-baron-" + VERSION;
 var FONT_CSS = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap";
 var FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
@@ -59,7 +59,8 @@ self.addEventListener("fetch", function (event) {
   if (req.mode === "navigate") {
     event.respondWith((async function () {
       try {
-        var fresh = await fetch(req);
+        // no-store: skip the browser HTTP cache so a new deploy shows up on the first open
+        var fresh = await fetch(req, { cache: "no-store" });
         var cache = await caches.open(CACHE);
         cache.put("./index.html", fresh.clone()).catch(function () {});
         return fresh;
