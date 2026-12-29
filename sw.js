@@ -1,12 +1,15 @@
 /* Service worker: طلبات قصر البارون
    Keeps the app shell and the Cairo font available offline. Bump VERSION to ship a new cache. */
-var VERSION = "v4";
+var VERSION = "v5";
 var CACHE = "qasr-el-baron-" + VERSION;
 var FONT_CSS = "https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap";
 var FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 var CORE = [
   "./",
   "./index.html",
+  "./firebase-app-compat.js",
+  "./firebase-auth-compat.js",
+  "./firebase-firestore-compat.js",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
